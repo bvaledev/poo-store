@@ -1,11 +1,13 @@
-import { Item, calculateSubtotal } from "./store" 
+import { Cart } from "./cart";
+import { Coupon10 } from "./dicounts";
+import { Item } from "./item";
+import { Product } from "./product";
 
-const product = "Caneca"
-const price = 49.9
-let quantity = 3
+const mug = new Product("Caneca", 49.9)
 
-console.log(`${product}: R$ ${price * quantity}`)
+const cart = new Cart(new Coupon10())
 
-calculateSubtotal([
-    {name:"Caneca", price: "10", quantity: 2}
-])
+cart.add(new Item(mug, 2))
+
+console.log("Subtotal:", cart.subtotal());
+console.log("Total:", cart.total());
