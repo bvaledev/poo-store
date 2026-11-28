@@ -7,6 +7,7 @@ import {
   Coupon10,
   BlackFriday,
   FreeShipping,
+  Christmas15,
 } from "../src/discounts";
 
 function bookCart(): Cart {
@@ -36,5 +37,17 @@ describe("BlackFriday", () => {
 describe("FreeShipping", () => {
   it("devolve o valor do frete", () => {
     expect(new FreeShipping().apply(bookCart())).toBe(20);
+  });
+});
+
+
+describe("Christmas15", () => {
+  it("tira 15% em dezembro", () => {
+    const december = new Date(2026, 11, 10);
+    expect(new Christmas15(december).apply(bookCart())).toBe(15);
+  });
+  it("não tira nada fora de dezembro", () => {
+    const november = new Date(2026, 10, 20);
+    expect(new Christmas15(november).apply(bookCart())).toBe(0);
   });
 });

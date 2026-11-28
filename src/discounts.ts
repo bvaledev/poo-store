@@ -27,3 +27,19 @@ export class FreeShipping implements Discount {
     return cart.shipping();
   }
 }
+
+export class Christmas15 implements Discount {
+  private readonly today: Date;
+
+  constructor(today: Date = new Date()) {
+    this.today = today;
+  }
+  
+  apply(cart: Cart): number {
+    const december = 11;
+    if (this.today.getMonth() !== december) {
+      return 0;
+    }
+    return cart.subtotal() * 0.15;
+  }
+}
