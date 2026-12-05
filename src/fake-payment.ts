@@ -1,4 +1,4 @@
-import type { Payment } from "../src/payment";
+import type { Payment } from "./payment";
 
 export class FakePayment implements Payment {
     private readonly approve: boolean;
