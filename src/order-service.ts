@@ -14,7 +14,10 @@ export class OrderService {
 
     async checkout(cart: Cart): Promise<Order> {
         const total = cart.total();
-        await this.payment.charge(total);
+        const payment = await this.payment.charge(total);
+        if(!payment){
+            throw new Error("Pagamento recusado")
+        }
         cart.close();
         const order = new Order(await this.orders.nextId(), total);
         await this.orders.save(order);

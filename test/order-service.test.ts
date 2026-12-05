@@ -21,6 +21,7 @@ describe("OrderService", () => {
         await service.checkout(mugCart());
         expect(payment.charged[0]).toBeCloseTo(109.82);
     });
+
     it("salva o pedido quando o pagamento é aprovado", async () => {
         const orders = new InMemoryOrderRepository();
         const payment = new FakePayment(true);
@@ -29,4 +30,19 @@ describe("OrderService", () => {
         const saved = await orders.findById(order.id);
         expect(saved?.total).toBeCloseTo(109.82);
     });
+
+    it("não salva o pedido quando o pagamento é recusado", async () => {
+        const orders = new InMemoryOrderRepository();
+        const payment = new FakePayment(false);
+
+        const service = new OrderService(payment, orders);
+
+        const order = service.checkout(mugCart())
+        await expect(order).rejects.toThrow("Pagamento recusado")
+        
+        const saved = await orders.findById(1);
+        expect(saved).toBeUndefined()
+    })
+
+
 });
