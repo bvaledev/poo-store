@@ -8,9 +8,6 @@ import { OrderService } from "./order-service";
 import { PostgresOrderRepository } from "./postgres-order-repository";
 import { db } from "./database";
 
-
-
-
 async function main(): Promise<void> {
     const mug = new Product("Caneca", 49.9);
     const cart = new Cart(new Coupon10());
